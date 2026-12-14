@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}QuickMechanic{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% block extra_head %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg qm-nav"><div class="container py-2">
+<a class="brand" href="{{url_for('index')}}"><span class="brand-mark">Q</span><span>Quick<span>Mechanic</span></span></a>
+<div class="d-flex align-items-center gap-2 ms-auto">
+{% if user %}{% if user.role == 'customer' %}<a class="nav-btn ghost d-none d-md-inline" href="{{url_for('diagnostics')}}">Problem helper</a>{% endif %}<button id="notifyToggle" class="notify-btn" type="button" title="Notifications"><span>Alerts</span><b id="notifyCount">0</b></button><span class="user-pill d-none d-md-inline"><span class="status-dot"></span>{{user.name}} · {{user.role|title}}</span><a class="nav-btn ghost" href="{{url_for('logout')}}">Logout</a>
+{% elif role is defined and role in ['customer','mechanic','admin'] %}<span class="nav-btn ghost">{{role|title}} portal</span>{% else %}<a class="nav-btn ghost" href="{{url_for('login',role='customer')}}">Customer</a><a class="nav-btn ghost" href="{{url_for('login',role='mechanic')}}">Mechanic</a><a class="nav-btn dark" href="{{url_for('login',role='admin')}}">Admin</a>{% endif %}
+</div></div></nav>
+{% if user %}<div id="notifyPanel" class="notify-panel"><div class="notify-head"><b>Notifications</b><button id="notifyRead" type="button">Mark read</button></div><div id="notifyList"><p class="empty px-3 py-3">No notifications yet.</p></div></div>{% endif %}
+<main>{% with msgs=get_flashed_messages(with_categories=true) %}{% if msgs %}<div class="container pt-3">{% for cat,msg in msgs %}<div class="qm-alert {{cat}}">{{msg}}</div>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+{% if user and user.role in ['customer','mechanic'] %}<a class="floating-chat" href="{% if user.role=='customer' %}{{url_for('customer_dashboard')}}{% else %}{{url_for('mechanic_dashboard')}}{% endif %}" title="Open service chat"><span>✦</span><b>Chat</b></a>{% endif %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>document.querySelectorAll('.qm-alert').forEach(a=>setTimeout(()=>a.remove(),7000));</script>
+{% if user %}<script>
+const notifyPanel=document.getElementById('notifyPanel'),notifyList=document.getElementById('notifyList'),notifyCount=document.getElementById('notifyCount');
+async function loadNotifications(){try{const d=await fetch('{{url_for('notifications_api')}}').then(r=>r.json());notifyCount.textContent=d.unread||0;notifyCount.style.display=d.unread?'grid':'none';notifyList.innerHTML=d.notifications.length?d.notifications.map(n=>`<a class="notify-item ${n.read?'':'unread'}" href="${n.request_id?'/track/'+n.request_id:'#'}"><b>${n.title}</b><span>${n.body||''}</span><small>${n.time}</small></a>`).join(''):'<p class="empty px-3 py-3">No notifications yet.</p>';}catch(e){}}
+document.getElementById('notifyToggle').onclick=()=>notifyPanel.classList.toggle('open');
+document.getElementById('notifyRead').onclick=async()=>{await fetch('{{url_for('mark_notifications_read')}}',{method:'POST'});loadNotifications();};
+loadNotifications();setInterval(loadNotifications,10000);
+</script>{% endif %}
+{% block scripts %}{% endblock %}
+</body></html>

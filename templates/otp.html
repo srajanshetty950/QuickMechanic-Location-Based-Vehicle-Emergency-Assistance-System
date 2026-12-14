@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Verify mobile · QuickMechanic{% endblock %}{% block content %}
+<div class="auth-page"><div class="auth-card"><div class="auth-icon">✓</div><span class="eyebrow">SECURE VERIFICATION</span><h1>Verify your mobile</h1><p>Enter the 6-digit OTP sent to <b>{{mobile}}</b>.</p><div class="demo-otp">Development mode · The OTP appears in the notification above.</div><form method="post"><input type="hidden" name="mobile" value="{{mobile}}"><label>One-time password</label><input class="qm-input otp-input" name="otp" maxlength="6" inputmode="numeric" required><button class="primary-btn full">Verify number <span>→</span></button></form></div></div>
+{% endblock %}

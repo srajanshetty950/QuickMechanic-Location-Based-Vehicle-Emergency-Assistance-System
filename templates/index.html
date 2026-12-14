@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}QuickMechanic · Emergency help, on the way{% endblock %}
+{% block content %}
+<section class="hero-wrap"><div class="container"><div class="hero-grid">
+<div><div class="eyebrow"><span></span> 24/7 vehicle assistance</div><h1>Help for your vehicle.<br><em>Right when you need it.</em></h1><p class="hero-copy">QuickMechanic connects drivers with verified mechanics, live location tracking and instant chat — all from one simple emergency platform.</p>
+<div class="hero-actions"><a class="primary-btn" href="{{url_for('register',role='customer')}}">Request a mechanic <span>↗</span></a><a class="secondary-btn" href="{{url_for('register',role='mechanic')}}">Join as a mechanic</a></div>
+<div class="trust-row"><span>✓ Verified mechanics</span><span>✓ Live GPS</span><span>✓ Real-time chat</span></div></div>
+<div class="hero-visual"><div class="map-card"><div class="map-glow"></div><div class="fake-road r1"></div><div class="fake-road r2"></div><div class="route-line"></div><div class="pin customer-pin">●<small>You</small></div><div class="pin mechanic-pin">🔧<small>Mechanic</small></div><div class="map-status"><span class="live-dot"></span> Mechanic is 2.4 km away <b>· 8 min</b></div></div></div>
+</div></div></section>
+<section class="container section-pad"><div class="section-heading"><div><span class="eyebrow">HOW IT WORKS</span><h2>From breakdown to back on the road.</h2></div><p>One connected journey for customers, mechanics and administrators.</p></div>
+<div class="feature-grid">{% for icon,title,text in [('01','Request help','Share your vehicle, problem and live location in seconds.'),('02','Get matched','Verified mechanics receive nearby emergency requests.'),('03','Track & chat','Follow the mechanic on the map and message in real time.'),('04','Finish & rate','Complete the service, view the bill and leave feedback.')] %}<div class="feature-card"><span class="feature-no">{{icon}}</span><h3>{{title}}</h3><p>{{text}}</p></div>{% endfor %}</div></section>
+<section class="dark-section"><div class="container"><div class="dark-grid"><div><span class="eyebrow light">BUILT FOR REAL EMERGENCIES</span><h2>Everything important.<br>Visible at a glance.</h2></div><div class="metric-row"><div><b>Live</b><span>location updates</span></div><div><b>24/7</b><span>request flow</span></div><div><b>1:1</b><span>service chat</span></div></div></div></div></section>
+<footer class="container footer"><span>© 2026 QuickMechanic</span><span>Location-Based Vehicle Emergency Assistance System</span></footer>
+{% endblock %}
