@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # QuickMechanic Django + MySQL
 
 QuickMechanic is a role-based roadside assistance demo built with Django, Jinja templates and MySQL. It includes customer, mechanic and app-admin screens.
@@ -91,3 +92,7 @@ Unset `QM_SQLITE` when you want to use MySQL again.
 - Browser GPS usually works on `localhost` or HTTPS.
 - The live chat, notifications and tracking use browser polling, so they work without Django Channels or Redis.
 - Before public deployment, add CSRF protection, HTTPS, secure cookies, stricter `ALLOWED_HOSTS`, rate limiting and production logging.
+=======
+# QuickMechanic-Location-Based-Vehicle-Emergency-Assistance-System
+A full-stack, location-based web application that connects stranded vehicle owners with nearby mechanics in real time during roadside emergencies and breakdowns.
+>>>>>>> d5948aae9665670d3c75837f78342e5461fb3aa1
