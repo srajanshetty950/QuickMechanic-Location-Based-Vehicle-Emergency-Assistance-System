@@ -3,3 +3,10 @@ __pycache__/
 *.py[cod]
 quickmechanic.sqlite3
 .env
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+db.sqlite3
